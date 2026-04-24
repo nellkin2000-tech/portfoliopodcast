@@ -1,0 +1,789 @@
+--- index.html (原始)
+
+
++++ index.html (修改后)
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кейс: Видеоподкаст о профориентации для подростков | Педагогический дизайн</title>
+    <meta name="description" content="Кейс о проектировании пилотного выпуска о инженерной профессии для крупной горнодобывающей компании: от исследования аудитории до сценария, раскадровки и шаблона для будущих эпизодов.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           DESIGN TOKENS & RESET
+           ============================================ */
+        :root {
+            /* Typography */
+            --font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+            --h1-desktop: 56px;
+            --h1-mobile: 38px;
+            --h2-desktop: 32px;
+            --h2-mobile: 24px;
+            --h3-desktop: 22px;
+            --h3-mobile: 18px;
+            --body-large: 20px;
+            --body: 17px;
+            --small: 14px;
+            --meta: 12px;
+
+            /* Colors */
+            --bg: #F7F6F2;
+            --surface: #FFFFFF;
+            --surface-subtle: #F1EFE8;
+            --text-primary: #171717;
+            --text-secondary: #5F5F5F;
+            --text-muted: #8A8A8A;
+            --border: #E7E2D8;
+            --divider: #EDE8DE;
+            --accent-primary: #1F6B5C;
+            --accent-hover: #185447;
+            --accent-soft-bg: #E5F1EE;
+            --tag-bg: #F0EEE8;
+            --tag-text: #3C3C3C;
+
+            /* Buttons */
+            --btn-primary-bg: #171717;
+            --btn-primary-text: #FFFFFF;
+            --btn-primary-hover: #2A2A2A;
+            --btn-secondary-bg: transparent;
+            --btn-secondary-border: #D8D2C7;
+            --btn-secondary-text: #171717;
+            --btn-secondary-hover-bg: #F1EFE8;
+
+            /* Cards */
+            --card-bg: #FFFFFF;
+            --card-border: 1px solid #E7E2D8;
+            --card-radius: 18px;
+            --card-shadow: 0 8px 24px rgba(23, 23, 23, 0.04);
+
+            /* Layout */
+            --max-width: 1120px;
+            --narrow-width: 720px;
+            --section-spacing-desktop: 120px;
+            --section-spacing-mobile: 72px;
+            --grid-gap: 24px;
+            --radius-large: 24px;
+            --radius-medium: 18px;
+            --radius-small: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: var(--body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: var(--h1-mobile);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: var(--h2-mobile);
+            margin-bottom: 24px;
+        }
+
+        h3 {
+            font-size: var(--h3-mobile);
+            margin-bottom: 16px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            max-width: var(--narrow-width);
+        }
+
+        .text-large {
+            font-size: var(--body-large);
+            line-height: 1.6;
+        }
+
+        .text-meta {
+            font-size: var(--meta);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .text-secondary {
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           LAYOUT UTILITIES
+           ============================================ */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .narrow {
+            max-width: var(--narrow-width);
+        }
+
+        section {
+            padding: var(--section-spacing-mobile) 0;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--divider);
+            margin: var(--section-spacing-mobile) 0;
+        }
+
+        /* ============================================
+           COMPONENTS
+           ============================================ */
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: var(--body);
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: var(--radius-small);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--btn-primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--btn-secondary-bg);
+            color: var(--btn-secondary-text);
+            border: 1px solid var(--btn-secondary-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--btn-secondary-hover-bg);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: var(--card-border);
+            border-radius: var(--card-radius);
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: var(--small);
+            font-weight: 500;
+        }
+
+        /* Placeholder blocks for artifacts */
+        .placeholder-block {
+            background: var(--surface-subtle);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-medium);
+            padding: 48px 24px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .placeholder-block__label {
+            font-size: var(--small);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 12px;
+        }
+
+        .placeholder-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            background: var(--border);
+            border-radius: 8px;
+            opacity: 0.5;
+        }
+
+        /* Quote block */
+        .quote-block {
+            border-left: 3px solid var(--accent-primary);
+            padding-left: 24px;
+            margin: 32px 0;
+        }
+
+        .quote-block p {
+            font-size: var(--body-large);
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .quote-block cite {
+            font-size: var(--small);
+            color: var(--text-muted);
+            font-style: normal;
+        }
+
+        /* Facts grid */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .fact-item {
+            background: var(--surface);
+            border: var(--card-border);
+            border-radius: var(--radius-small);
+            padding: 20px;
+        }
+
+        .fact-item__label {
+            font-size: var(--meta);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .fact-item__value {
+            font-size: var(--body);
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Solutions cards */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--grid-gap);
+        }
+
+        .solution-card {
+            background: var(--card-bg);
+            border: var(--card-border);
+            border-radius: var(--card-radius);
+            padding: 32px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(23, 23, 23, 0.06);
+        }
+
+        .solution-card__number {
+            font-size: var(--meta);
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* List styles */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 16px;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           STICKY NAVIGATION (Desktop)
+           ============================================ */
+        .sticky-nav {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            background: var(--surface);
+            border: var(--card-border);
+            border-radius: var(--radius-small);
+            padding: 16px;
+            box-shadow: var(--card-shadow);
+            display: none;
+        }
+
+        .sticky-nav__list {
+            list-style: none;
+        }
+
+        .sticky-nav__item {
+            margin-bottom: 8px;
+        }
+
+        .sticky-nav__item:last-child {
+            margin-bottom: 0;
+        }
+
+        .sticky-nav__link {
+            font-size: var(--small);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: block;
+            padding: 4px 0;
+        }
+
+        .sticky-nav__link:hover,
+        .sticky-nav__link.active {
+            color: var(--accent-primary);
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: var(--small);
+            margin-bottom: 32px;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--accent-primary);
+        }
+
+        .back-link svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            padding: 80px 0 var(--section-spacing-mobile);
+        }
+
+        .hero__subtitle {
+            font-size: var(--body-large);
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 900px;
+        }
+
+        .hero__facts {
+            margin-top: 48px;
+        }
+
+        /* ============================================
+           REVEAL ANIMATION
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (min-width: 768px) {
+            h1 {
+                font-size: var(--h1-desktop);
+            }
+
+            h2 {
+                font-size: var(--h2-desktop);
+            }
+
+            h3 {
+                font-size: var(--h3-desktop);
+            }
+
+            section {
+                padding: var(--section-spacing-desktop) 0;
+            }
+
+            .divider {
+                margin: var(--section-spacing-desktop) 0;
+            }
+
+            .sticky-nav {
+                display: block;
+            }
+
+            .hero {
+                padding: 120px 0 var(--section-spacing-desktop);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .sticky-nav {
+                position: static;
+                margin-bottom: 32px;
+                overflow-x: auto;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .sticky-nav__list {
+                display: flex;
+                gap: 16px;
+            }
+
+            .sticky-nav__item {
+                margin-bottom: 0;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav" aria-label="Навигация по секциям">
+        <ul class="sticky-nav__list">
+            <li class="sticky-nav__item">
+                <a href="#about" class="sticky-nav__link">О проекте</a>
+            </li>
+            <li class="sticky-nav__item">
+                <a href="#task" class="sticky-nav__link">Задача</a>
+            </li>
+            <li class="sticky-nav__item">
+                <a href="#research" class="sticky-nav__link">Исследование</a>
+            </li>
+            <li class="sticky-nav__item">
+                <a href="#solution" class="sticky-nav__link">Решение</a>
+            </li>
+            <li class="sticky-nav__item">
+                <a href="#decisions" class="sticky-nav__link">Решения</a>
+            </li>
+            <li class="sticky-nav__item">
+                <a href="#results" class="sticky-nav__link">Результаты</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero container reveal">
+        <a href="https://nailia-peddesign.base44.app" class="back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Вернуться к портфолио
+        </a>
+
+        <span class="text-meta">Кейс педагогического дизайнера</span>
+        <h1>Как превратить идею видеоподкаста в понятный профориентационный формат для подростков</h1>
+        <p class="hero__subtitle">Кейс о проектировании пилотного выпуска о инженерной профессии для крупной горнодобывающей компании: от исследования аудитории до сценария, раскадровки и шаблона для будущих эпизодов.</p>
+
+        <div class="hero__facts">
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <div class="fact-item__label">Заказчик</div>
+                    <div class="fact-item__value">Крупная горнодобывающая компания</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-item__label">Формат</div>
+                    <div class="fact-item__value">Профориентационный видеопроект</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-item__label">Аудитория</div>
+                    <div class="fact-item__value">Подростки 14–19 лет</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-item__label">Роль</div>
+                    <div class="fact-item__value">Педагогический дизайнер</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-item__label">Результат</div>
+                    <div class="fact-item__value">Сценарий, раскадровка, шаблон выпуска</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="divider"></div>
+    </div>
+
+    <!-- About Project -->
+    <section id="about" class="container reveal">
+        <div class="narrow">
+            <span class="text-meta">О проекте</span>
+            <h2>Контекст и исходные условия</h2>
+            <p class="text-large">Проект был посвящен профориентации и популяризации инженерных профессий среди подростков. Изначально заказчик хотел видеоподкаст, но в ходе исследования аудитории стало ясно, что классический длинный разговорный формат слабо соответствует привычкам потребления контента у школьников 14–19 лет.</p>
+            <p>Поэтому мы переосмыслили исходный запрос и предложили более компактный формат: горизонтальное видео 10–15 минут с возможностью нарезки на короткие ролики для дальнейшего распространения.</p>
+        </div>
+    </section>
+
+    <!-- Task -->
+    <section id="task" class="container reveal">
+        <div class="narrow">
+            <span class="text-meta">Задача</span>
+            <h2>Двойная цель проекта</h2>
+            <p class="text-large">Перед проектом стояла двойная задача: сделать инженерные профессии более понятными и привлекательными для молодой аудитории и при этом предложить заказчику формат, который реально будет работать в подростковой медиасреде.</p>
+            <p>Важно было не просто рассказать о профессии, а зацепить аудиторию через живую подачу, реальные истории и понятный язык.</p>
+        </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research" class="container reveal">
+        <div class="narrow">
+            <span class="text-meta">Исследование</span>
+            <h2>Что показало исследование аудитории</h2>
+            <p class="text-large">Анализ аудитории показал, что подростков 14–19 лет сильнее всего цепляют не абстрактные описания профессий, а реальные истории, карьерные перспективы, формат «день из жизни» и контент, который разрушает стереотипы.</p>
+            <p>Также стало понятно, что длинное часовое видео и текстовые материалы вроде лонгридов или карьерных гайдов не являются для этой аудитории приоритетным способом знакомства с темой. В качестве основной площадки мы рассматривали VK Видео, а сам формат проектировали так, чтобы его можно было масштабировать через короткие нарезки.</p>
+
+            <div class="placeholder-block" style="margin-top: 40px;">
+                <div class="placeholder-icon" style="width: 64px; height: 64px; margin: 0 auto 16px;"></div>
+                <div style="font-weight: 600; margin-bottom: 8px;">Карта инсайтов аудитории</div>
+                <div class="placeholder-block__label">Визуализация ключевых паттернов поведения и предпочтений целевой аудитории</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Solution -->
+    <section id="solution" class="container reveal">
+        <div class="narrow">
+            <span class="text-meta">Ключевое решение</span>
+            <h2>Отказ от формата в пользу эффективности</h2>
+            <p class="text-large">Главным проектным решением стал отказ от классического часового видеоподкаста в пользу более компактного и адаптивного формата.</p>
+
+            <div class="quote-block">
+                <p>Вместо длинного разговора мы спроектировали горизонтальное видео на 10–15 минут, которое сохраняет глубину темы, но лучше соответствует привычкам подростковой аудитории и может быть разложено на короткие самостоятельные ролики.</p>
+            </div>
+
+            <p>Это решение позволило сохранить образовательную ценность контента, адаптировав его под реальные паттерны потребления.</p>
+        </div>
+    </section>
+
+    <!-- My Role -->
+    <section class="container reveal">
+        <div class="narrow">
+            <span class="text-meta">Моя роль</span>
+            <h2>Вклад в проект</h2>
+            <p class="text-large">В проекте я работала как педагогический дизайнер. Мы с коллегой делили задачи примерно поровну, поэтому исследование, анализ конкурентов, разработка концепции, структура эпизода и сценарные материалы создавались совместно.</p>
+            <p>Для меня этот проект был про соединение задачи заказчика, особенностей аудитории и образовательной логики подачи контента.</p>
+        </div>
+    </section>
+
+    <!-- Three Decisions -->
+    <section id="decisions" class="container reveal">
+        <span class="text-meta">Проектные решения</span>
+        <h2>Три ключевых решения</h2>
+
+        <div class="solutions-grid" style="margin-top: 40px;">
+            <div class="solution-card">
+                <span class="solution-card__number">Решение 01</span>
+                <h3>Выбор профессии для пилота</h3>
+                <p>Для пилотного выпуска мы выбрали профессию маркшейдера. Это дало возможность показать малоизвестную инженерную специальность через конкретику, реальную рабочую среду и разрушение стереотипов о «невидимых» профессиях в индустрии.</p>
+            </div>
+
+            <div class="solution-card">
+                <span class="solution-card__number">Решение 02</span>
+                <h3>Структура эпизода</h3>
+                <p>Важно было не просто записать разговор, а выстроить выпуск так, чтобы он удерживал внимание подростка. Поэтому структура строилась вокруг понятного захода в тему, объяснения профессии простым языком, элементов «дня из жизни» и разговора о карьерных перспективах.</p>
+            </div>
+
+            <div class="solution-card">
+                <span class="solution-card__number">Решение 03</span>
+                <h3>Сложная тема простым языком</h3>
+                <p>Одна из ключевых задач состояла в том, чтобы сделать инженерную тему доступной без упрощенчества. Мне было важно сохранить уважение к содержанию профессии и при этом перевести ее на язык, понятный человеку, который только начинает выбирать свое профессиональное будущее.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Rejected -->
+    <section class="container reveal">
+        <div class="narrow">
+            <span class="text-meta">От чего отказались</span>
+            <h2>Неподтвержденные гипотезы</h2>
+            <p class="text-large">В процессе работы мы отказались от идеи длинного видео с обычным разговором примерно на час. Исследование не подтвердило, что такой формат отвечает привычкам и ожиданиям целевой аудитории, поэтому его сохранение означало бы формально выполнить запрос, но не решить задачу вовлечения.</p>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="container reveal">
+        <span class="text-meta">Результаты</span>
+        <h2>Что получилось</h2>
+
+        <div class="solutions-grid" style="margin-top: 40px; margin-bottom: 48px;">
+            <div class="card">
+                <h3 style="margin-bottom: 12px;">Готовый сценарий</h3>
+                <p class="text-secondary" style="margin-bottom: 0;">Полный сценарий пилотного выпуска с таймингом и репликами</p>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom: 12px;">Раскадровка</h3>
+                <p class="text-secondary" style="margin-bottom: 0;">Визуальный план съемки с описанием кадров и переходов</p>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom: 12px;">Шаблон выпуска</h3>
+                <p class="text-secondary" style="margin-bottom: 0;">Документ для масштабирования формата на будущие эпизоды</p>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom: 12px;">Исследовательская база</h3>
+                <p class="text-secondary" style="margin-bottom: 0;">Анализ аудитории и конкурентов для обоснования решений</p>
+            </div>
+        </div>
+
+        <div class="placeholder-block">
+            <div class="placeholder-icon" style="width: 64px; height: 64px; margin: 0 auto 16px;"></div>
+            <div style="font-weight: 600; margin-bottom: 8px;">Артефакты проекта</div>
+            <div class="placeholder-block__label">Сценарий, раскадровка и шаблон выпуска</div>
+        </div>
+
+        <p style="margin-top: 32px;">Сейчас проект находится на этапе записи, то есть работа не остановилась на уровне идеи или концепции.</p>
+    </section>
+
+    <!-- Challenges & Learnings -->
+    <section class="container reveal">
+        <div class="narrow">
+            <span class="text-meta">Рефлексия</span>
+            <h2>Сложности и инсайты</h2>
+
+            <div style="margin-top: 32px;">
+                <h3>Что было самым сложным</h3>
+                <p>Самой заметной сложностью стала изменчивость пожеланий заказчика по ходу проекта. В такой ситуации особенно важно было удерживать опору на исследование и постоянно сверять формат не только с ожиданиями со стороны бизнеса, но и с тем, как на самом деле потребляет контент выбранная аудитория.</p>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <h3>Чему меня научил проект</h3>
+                <p class="text-large">Этот проект еще раз показал мне, что педагогический дизайн в медиаформатах начинается не со сценария, а с правильной постановки задачи и анализа аудитории. Даже когда у заказчика уже есть представление о формате, важно проверить, насколько оно соотносится с реальными привычками пользователей и целями проекта.</p>
+                <p>Для меня это был опыт, в котором академический подход к исследованию напрямую повлиял на продуктовое решение.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="container reveal">
+        <div class="card" style="text-align: center; padding: 64px 32px;">
+            <h2 style="margin-bottom: 16px;">Хотите обсудить похожий проект?</h2>
+            <p class="text-secondary" style="margin: 0 auto 32px; max-width: 600px;">Я помогаю создавать образовательные продукты, которые работают на стыке педагогики и пользовательского опыта.</p>
+            <div class="btn-group" style="justify-content: center;">
+                <a href="https://nailia-peddesign.base44.app" class="btn btn-secondary">Вернуться к проектам</a>
+                <a href="mailto:your@email.com" class="btn btn-primary">Обсудить проект</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container" style="padding: 48px 0; text-align: center;">
+        <p class="text-meta" style="color: var(--text-muted);">© 2024 Педагогический дизайн. Все права защищены.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth reveal animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('visible');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger once on load
+
+            // Active state for sticky nav
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.sticky-nav__link');
+
+            const updateActiveNav = () => {
+                const scrollPosition = window.scrollY + 200;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', updateActiveNav);
+        });
+    </script>
+</body>
+</html>
